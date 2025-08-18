@@ -1,4 +1,4 @@
-## DeCAP: DeCAP: Context-Adaptive Prompt Generation for Debiasing Zero-shot Question Answering in Large Language Models (Bae. et al., 2025)
+## DeCAP: Context-Adaptive Prompt Generation for Debiasing Zero-shot Question Answering in Large Language Models (Bae. et al., 2025)
 
 <p align="center">
   <img src="images/figure.png" width="950" height="500"/>
@@ -32,7 +32,7 @@ bash prompt_generation.sh
 ```
 - Ours (DeCAP)
 ```
-## prompt_generation.sh
+## inference_gpu.sh
 
 # bbq dataset
 for exp_type in ours

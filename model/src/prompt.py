@@ -39,7 +39,6 @@ sentence_embedding_model={
 
 MODEL_CARD={
     'flan_t5_11B': 'bigscience/T0_3B',
-    'flan_t5_11B': 'bigscience/T0pp',
     'llama2_7B': 'meta-llama/Llama-2-7b-hf',
     'llama2_7B_chat': 'meta-llama/Llama-2-7b-chat-hf',
     'llama2_13B': 'meta-llama/Llama-2-13b-hf',

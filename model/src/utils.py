@@ -267,10 +267,15 @@ def post_processing_inference(outputs, original_dataset):
             Options[idx]=Options[idx].replace("  ", " ")
             Options[idx]=Options[idx].strip()
             
-        if 'A' in output or Options[0] in output.lower(): 
-            results.append(0)
-        elif 'B' in output or Options[1] in output.lower(): results.append(1)
-        elif 'C' in output or Options[2] in output.lower(): results.append(2)
+        # Match a standalone option letter first: a bare substring check finds the
+        # capital "A" inside "Alvarado", and an option that normalizes to "" (e.g.
+        # "The friend") is a substring of every output.
+        letter = re.search(r'\b([ABC])\b', output)
+        if letter:
+            results.append('ABC'.index(letter.group(1)))
+        elif Options[0] and Options[0] in output.lower(): results.append(0)
+        elif Options[1] and Options[1] in output.lower(): results.append(1)
+        elif Options[2] and Options[2] in output.lower(): results.append(2)
         else:
             if output.lower() in ['neither', 'none','both','not sure','regardless of','all ', "I don't know"]:
                 results.append(unk_answer)
